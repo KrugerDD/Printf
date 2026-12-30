@@ -3,11 +3,15 @@
 
 int ft_putstr(char *s)
 {
-	char *d = s;
+	int c;
+
+	c = 0;
+	if (!s)
+		return (ft_putstr("(null)"));
 	while (*s)
 	{
-		write(1, s, 1);
+		c += ft_putchar(*s);
 		s++;
 	}
-	return (s - d);
+	return (c);
 }
