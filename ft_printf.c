@@ -13,7 +13,7 @@ static int ft_check(char c, va_list arg)
 	else if (c == 'd' || c == 'i')
 		count += ft_putnbr(va_arg(arg, int));
 
-		return (count);
+	return (count);
 }
 
 
@@ -39,9 +39,4 @@ int ft_printf(const char *s, ...)
 	}
 	va_end(arg);
 	return (c);
-}
-
-int main()
-{
-	ft_printf("merhaba %d", 42);
 }
