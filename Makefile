@@ -1,8 +1,8 @@
-NAME = libtprintf.a
+NAME = libftprintf.a
 
 CFLAGS = -Wall -Wextra -Werror
 
-CC = CC
+CC = cc
 
 SRCS = ft_printf.c ft_putchar.c ft_putstr.c ft_putnbr.c \
 		ft_unsigned_putnbr.c ft_hexadec.c ft_ptr.c \
