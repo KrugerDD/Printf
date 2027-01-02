@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_hexadec.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hademirk@student.42kocaeli.com.tr          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2027/01/02 10:44:46 by hademirk          #+#    #+#             */
+/*   Updated: 2027/01/02 13:44:00 by hademirk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	ft_hexadec(unsigned long arg, int a)
 {
-	int count;
-	char *hex;
+	char	*hex;
+	int		count;
 
 	hex = "0123456789abcdef";
 	count = 0;

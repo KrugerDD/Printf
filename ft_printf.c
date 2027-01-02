@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hademirk@student.42kocaeli.com.tr          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2027/01/02 10:45:13 by hademirk          #+#    #+#             */
+/*   Updated: 2027/01/02 15:39:51 by hademirk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdarg.h>
 #include "ft_printf.h"
 
-static int ft_check(char c, va_list *arg)
+static int	ft_check(char c, va_list *arg)
 {
-	int count;
+	int	count;
 
 	count = 0;
 	if (c == 'c')
@@ -21,20 +33,21 @@ static int ft_check(char c, va_list *arg)
 	else if (c == 'X')
 		count += ft_hexadec(va_arg(*arg, unsigned int), 1);
 	else if (c == 'p')
-		count += ft_ptr(va_arg(*arg, void *));	
+		count += ft_ptr(va_arg(*arg, void *));
+	else
+		return (ft_putchar('%') + ft_putchar(c));
 	return (count);
 }
 
-
-int ft_printf(const char *s, ...)
+int	ft_printf(const char *s, ...)
 {
-	va_list arg;
-	int c;
+	int		c;
+	va_list	arg;
 
-	va_start(arg, s);
-	c = 0;
 	if (!s)
 		return (-1);
+	va_start(arg, s);
+	c = 0;
 	while (*s)
 	{
 		if (*s == '%')
@@ -42,7 +55,7 @@ int ft_printf(const char *s, ...)
 			s++;
 			c += ft_check(*s, &arg);
 		}
-		else 
+		else
 			c += ft_putchar(*s);
 		s++;
 	}
