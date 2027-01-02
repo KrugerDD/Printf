@@ -6,7 +6,7 @@
 /*   By: hademirk@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/02 10:45:13 by hademirk          #+#    #+#             */
-/*   Updated: 2027/01/02 15:39:51 by hademirk         ###   ########.fr       */
+/*   Updated: 2027/01/02 15:49:15 by hademirk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,11 @@ int	ft_printf(const char *s, ...)
 		if (*s == '%')
 		{
 			s++;
+			if (!*s)
+			{
+				va_end(arg);
+				return (c);
+			}
 			c += ft_check(*s, &arg);
 		}
 		else
