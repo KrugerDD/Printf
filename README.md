@@ -66,7 +66,7 @@ Example:
 
 int main(void)
 {
-    ft_printf("Hello %s! Number: %d\\n", "world", 42);
+    ft_printf("Hello %s! Number: %d\n", "world", 42);
     return (0);
 }
 ```
